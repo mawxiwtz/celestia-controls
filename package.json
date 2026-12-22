@@ -1,0 +1,75 @@
+{
+  "name": "@moonglow/celestia-controls",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A camera controller with full 360-degree rotation",
+  "keywords": [
+    "3d",
+    "three",
+    "webgl",
+    "webgl2",
+    "webgpu",
+    "canvas",
+    "javascript",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mawxiwtz/celestia-controls.git"
+  },
+  "files": [
+    "LICENSE",
+    "dist/*.umd.js",
+    "dist/*.umd.d.ts",
+    "dist/esm"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./core": {
+      "import": "./dist/esm/core.js",
+      "require": "./dist/core.umd.js",
+      "default": "./dist/core.umd.js"
+    },
+    "./three": {
+      "import": "./dist/esm/three.js",
+      "require": "./dist/three.umd.js",
+      "default": "./dist/three.umd.js"
+    },
+    "./webgpu": {
+      "import": "./dist/esm/webgpu.js",
+      "require": "./dist/webgpu.umd.js",
+      "default": "./dist/webgpu.umd.js"
+    },
+    "./esm/*.js": "./dist/esm/*.js",
+    "./esm/*": "./dist/esm/*.js",
+    "./*.umd.js": "./dist/*.umd.js"
+  },
+  "peerDependencies": {
+    "three": ">=0.183.0 <1"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "library": "node scripts/build.mjs --library-only",
+    "release": "npm run build && npm publish ./dist --access public",
+    "test": "tsc --noEmit && tsc -p tsconfig.test.json && node --test .tests/test/core.js .tests/test/three.js .tests/test/map.js .tests/test/webgpu.js",
+    "lint": "oxlint src test demo scripts vite.config.ts",
+    "format": "prettier --write src test demo scripts vite.config.ts index.html *.json .github"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

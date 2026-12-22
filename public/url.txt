@@ -1,0 +1,8 @@
+Earth surface data from:
+  https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+  - land_ocean_ice_cloud_2048.jpg
+
+Moon surface and displacement data from:
+  https://science.nasa.gov/svs/cgi-moon-kit/
+  - lroc_color_2k.jpg
+  - ldem_3_8bit.jpg

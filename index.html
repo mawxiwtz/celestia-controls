@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Celestia Controls</title>
+    <link rel="stylesheet" href="./demo/style.css" />
+    <header>
+        <h1>
+            <i></i>
+            Celestia Controls
+        </h1>
+        <nav>
+            <button id="globe" aria-pressed="true" data-i18n="globe"></button>
+            <button id="flat" aria-pressed="false" data-i18n="flat"></button>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <canvas></canvas>
+            <div id="map" hidden><img alt="" data-i18n="worldMap" draggable="false" /></div>
+            <p id="status" class="loading" role="status"></p>
+            <footer></footer>
+        </section>
+        <aside>
+            <div class="row">
+                <strong data-i18n="controls"></strong>
+                <button id="reset" data-i18n="reset"></button>
+            </div>
+            <div id="settings">
+                <label class="model">
+                    <span data-i18n="model"></span>
+                    <select id="model" disabled>
+                        <option value="Earth" data-i18n="earth"></option>
+                        <option value="Moon" data-i18n="moon"></option>
+                    </select>
+                </label>
+                <h2 data-i18n="limits"></h2>
+                <label for="pitch">
+                    <span data-i18n="pitch"></span>
+                    <output for="pitch"></output>
+                </label>
+                <input id="pitch" type="range" max="90" value="90" />
+                <label for="yaw">
+                    <span data-i18n="yaw"></span>
+                    <output for="yaw"></output>
+                </label>
+                <input id="yaw" type="range" max="180" value="180" />
+                <h2 data-i18n="options"></h2>
+                <div id="switches"></div>
+            </div>
+            <div id="help"></div>
+        </aside>
+    </main>
+    <script type="module" src="./demo/main.ts"></script>
+</html>

@@ -1,0 +1,24 @@
+node_modules/
+.tests/
+dist/
+*.tgz
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Authentication and private keys
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local development
+.vscode/
